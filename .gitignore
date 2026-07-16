@@ -50,3 +50,9 @@ generated/
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local working artifacts
+snapshot_*.md
+ticket-verification.png
+post_fill_form
+*.docx
