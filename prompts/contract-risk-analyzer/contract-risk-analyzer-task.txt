@@ -1,0 +1,45 @@
+Analyze the following contract for potential risks and unfavorable terms.
+
+{document}
+
+## RISK ANALYSIS FRAMEWORK:
+
+### High-Priority Risk Areas:
+- **Liability & Indemnification**: Unlimited liability, one-sided indemnification, hold harmless clauses
+- **Termination**: Unreasonable notice periods, termination penalties, auto-renewal traps
+- **Payment Terms**: Late payment penalties, price escalation clauses, hidden fees
+- **Intellectual Property**: IP ownership transfers, broad licensing grants, non-compete restrictions
+- **Warranties & Representations**: Excessive warranties, disclaimer of implied warranties
+- **Force Majeure**: Missing or overly narrow force majeure provisions
+- **Dispute Resolution**: Unfavorable jurisdiction, mandatory arbitration, waiver of jury trial
+- **Confidentiality**: Overly broad NDA terms, excessive duration, one-sided obligations
+- **Limitation of Liability**: Caps that are too low or too high, exclusion of consequential damages
+
+### Missing Clause Detection:
+Check for absence of:
+- Data protection / privacy provisions
+- Insurance requirements
+- Assignment restrictions
+- Governing law specification
+- Severability clause
+- Entire agreement clause
+- Amendment procedures
+- Notice provisions
+
+### Scoring Guide:
+- 0-25: Low risk - standard favorable terms
+- 26-50: Medium risk - some clauses need review
+- 51-75: High risk - significant unfavorable terms present
+- 76-100: Critical risk - contract should not be signed without major revisions
+
+## INSTRUCTIONS:
+
+1. Read the entire contract carefully
+2. Identify each risk area with specific clause references
+3. Assess severity of each identified risk
+4. Provide actionable recommendations for each risk
+5. Note any important missing clauses
+6. Calculate overall risk score
+7. Write an executive summary
+
+Respond with your analysis in the required JSON format.

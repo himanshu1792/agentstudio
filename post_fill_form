@@ -1,0 +1,79 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - navigation [ref=e3]:
+      - generic [ref=e4]:
+        - link "TestForge" [ref=e5] [cursor=pointer]:
+          - /url: /testing
+          - img [ref=e7]
+          - generic [ref=e11]: TestForge
+        - generic [ref=e12]:
+          - link "Dashboard" [ref=e13] [cursor=pointer]:
+            - /url: /testing
+            - img [ref=e15]
+            - text: Dashboard
+          - link "Applications" [ref=e20] [cursor=pointer]:
+            - /url: /testing/applications
+            - img [ref=e22]
+            - text: Applications
+          - link "Smoke Testing" [ref=e26] [cursor=pointer]:
+            - /url: /testing/smoke-testing
+            - img [ref=e28]
+            - text: Smoke Testing
+          - link "Regression Testing" [ref=e31] [cursor=pointer]:
+            - /url: /testing/regression-testing
+            - img [ref=e33]
+            - text: Regression Testing
+          - link "Run History" [ref=e36] [cursor=pointer]:
+            - /url: /testing/run-history
+            - img [ref=e38]
+            - text: Run History
+        - link "Back" [ref=e41] [cursor=pointer]:
+          - /url: /
+          - img [ref=e42]
+          - text: Back
+    - main [ref=e44]:
+      - generic [ref=e281]:
+        - generic [ref=e282]:
+          - heading "Applications" [level=1] [ref=e283]
+          - paragraph [ref=e284]: Manage the applications you want to generate tests for.
+        - button "Add Application" [active] [ref=e285]:
+          - img [ref=e286]
+          - text: Add Application
+      - link "Test http://localhost:3000/testing Created Mar 8, 2026" [ref=e288] [cursor=pointer]:
+        - /url: /applications/cmmhq89ga0000toi5wptnnisd
+        - heading "Test" [level=3] [ref=e290]
+        - paragraph [ref=e291]: http://localhost:3000/testing
+        - generic [ref=e292]:
+          - img [ref=e293]
+          - generic [ref=e296]: Created Mar 8, 2026
+      - generic [ref=e298]:
+        - button "Close modal" [ref=e299]:
+          - img [ref=e300]
+        - heading "Add Application" [level=2] [ref=e302]
+        - generic [ref=e303]:
+          - generic [ref=e304]:
+            - generic [ref=e305]: Application Name
+            - textbox "Application Name" [ref=e306]:
+              - /placeholder: My Web Application
+          - generic [ref=e307]:
+            - generic [ref=e308]: Test URL
+            - textbox "Test URL" [ref=e309]:
+              - /placeholder: https://staging.example.com
+          - generic [ref=e310]:
+            - generic [ref=e311]: Test Username
+            - textbox "Test Username" [ref=e312]:
+              - /placeholder: admin@example.com
+          - generic [ref=e313]:
+            - generic [ref=e314]: Test Password
+            - generic [ref=e315]:
+              - textbox "Test Password" [ref=e316]:
+                - /placeholder: Enter test password
+              - button "Show password" [ref=e317]:
+                - img [ref=e318]
+          - generic [ref=e321]:
+            - button "Cancel" [ref=e322]
+            - button "Create" [ref=e323]
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=e276] [cursor=pointer]:
+    - img [ref=e277]
+  - alert [ref=e280]

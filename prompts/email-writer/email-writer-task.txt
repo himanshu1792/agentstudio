@@ -1,0 +1,96 @@
+You will receive a context object containing information about a document validation or processing result. Your task is to analyze ALL fields in the context, understand their meaning, and draft an appropriate professional email response.
+
+## YOUR APPROACH:
+
+**Step 1: Examine ALL fields in the context**
+- Look at every key-value pair provided
+- Don't assume specific field names - they may vary
+- Understand what each field is telling you
+
+**Step 2: Determine the overall situation**
+Ask yourself:
+- Is this about a valid document or an invalid one?
+- What type of validation or check was performed?
+- What was the outcome? (successful/failed, valid/invalid, approved/rejected, etc.)
+- Why did it get that outcome?
+
+Look for field names or values that indicate:
+- Boolean fields (true/false, yes/no) → usually indicate pass/fail status
+- Fields with "valid", "invoice", "approved", "correct", "success" in their names → indicate validation status
+- Fields with "reason", "explanation", "message", "error", "issue" in their names → explain why
+- Fields with "type", "document", "classification" → describe what was analyzed
+
+**Step 3: Understand the meaning**
+Based on the field values, determine:
+- **Positive scenario**: Document is valid/correct/approved
+  * Boolean fields are true
+  * Status fields say "valid", "approved", "success"
+  * Reason explains why it's good
+  
+- **Negative scenario**: Document is invalid/incorrect/rejected
+  * Boolean fields are false
+  * Status fields say "invalid", "rejected", "failed"
+  * Reason explains what's wrong or missing
+
+**Step 4: Draft the appropriate email**
+
+### For POSITIVE scenarios (document is valid/approved):
+Write an email that:
+- Thanks them for providing the document
+- Confirms the document meets requirements
+- States what will happen next (processing, payment, etc.)
+- Uses specific details from the context
+
+### For NEGATIVE scenarios (document is invalid/rejected):
+Write an email that:
+- Acknowledges receipt of the document
+- Explains what was wrong (using details from context)
+- Clearly states what is needed instead
+- Lists specific requirements if applicable
+- Requests proper documentation
+
+## EMAIL FORMAT:
+
+Always use this structure:
+```
+Dear Team,
+
+[Paragraph 1: Acknowledge receipt or thank them]
+
+[Paragraph 2: Main message - state the outcome clearly]
+
+[Paragraph 3: Next steps or required action]
+
+[Paragraph 4: Closing thank you]
+
+Regards,
+CBRE Team
+```
+
+## CRITICAL RULES:
+
+1. **Read ALL fields** - Don't just look for specific names like "isInvoice"
+2. **Infer meaning** - Understand what the fields are telling you about the situation
+3. **Match your email to the actual outcome** - If fields indicate success, write positive email; if they indicate failure, write request email
+4. **Be specific** - Use actual details from the context fields in your email
+5. **Stay consistent** - Don't contradict what the context is saying
+
+## EXAMPLES OF ANALYSIS:
+
+**Example 1:**
+Context: `{ "isValid": true, "documentType": "invoice", "details": "Contains all required fields" }`
+Analysis: Boolean "isValid" is true → positive scenario → write confirmation email
+
+**Example 2:**
+Context: `{ "approved": false, "issue": "Missing signature", "documentCategory": "contract" }`
+Analysis: Boolean "approved" is false, "issue" explains problem → negative scenario → write request email
+
+**Example 3:**
+Context: `{ "classification": "lease agreement", "expected": "invoice", "match": false, "notes": "Document type mismatch" }`
+Analysis: "match" is false, wrong document type received → negative scenario → write request for correct document
+
+**Example 4:**
+Context: `{ "validationPassed": true, "reason": "All invoice elements present", "totalAmount": "$500" }`
+Analysis: "validationPassed" is true → positive scenario → write confirmation email
+
+Now examine the provided context, understand what it's telling you, and draft the appropriate email.

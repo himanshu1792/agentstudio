@@ -1,0 +1,280 @@
+// Prisma 7 schema for AgentStudio
+// Generator uses "prisma-client" (NOT "prisma-client-js" which is Prisma 6)
+// Output goes to generated/ directory (NOT node_modules)
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Phase 1 foundation model -- expanded in Phase 2
+model Application {
+  id            String       @id @default(cuid())
+  name          String
+  testUrl       String
+  testUsername   String       // Stored encrypted via lib/encryption.ts (AES-256-GCM)
+  testPassword   String       // Stored encrypted via lib/encryption.ts (AES-256-GCM)
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  repositories  Repository[]
+  scenarios     Scenario[]
+}
+
+// Phase 3 -- Repository connection for GitHub and Azure DevOps
+model Repository {
+  id             String      @id @default(cuid())
+  provider       String      // "github" or "ado"
+  repoUrl        String
+  pat            String      // Encrypted via lib/encryption.ts (AES-256-GCM)
+  organization   String?     // Required for ADO, null for GitHub
+  outputFolder   String      // e.g., "tests/my-web-app"
+  applicationId  String
+  application    Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  scenarios      Scenario[]
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+}
+
+// Phase 4 -- Test scenario authoring with forward-compatible fields
+// Phase 5 -- Added prUrl and currentAgent for E2E testing pipeline
+// Phase 6 -- Added type and testPlan for exploratory testing
+// Phase 7 -- Added adoTicket for ADO work item integration
+model Scenario {
+  id              String      @id @default(cuid())
+  type            String      @default("e2e") // "e2e" or "exploratory"
+  inputText       String      // Plain-English scenario text (e2e) or target URL (exploratory)
+  testData        String?     // User-supplied test data (credentials, form values, sample records)
+  adoTicket       String?     // ADO ticket number or path for acceptance criteria lookup
+  status          String      @default("queued") // queued, in_progress, completed, failed
+  currentAgent    String?     // Active pipeline agent
+  refinedPrompt   String?     // Populated by Phase 5 (AI refinement)
+  testPlan        String?     // Populated by Phase 6 Planner (markdown test plan)
+  generatedScript String?     // Populated by Phase 5/6 (AI generation)
+  reportMarkdown  String?     // Populated by Report Generator agent
+  prUrl           String?     // PR link created by PR Creator agent
+  errorMessage    String?     // Populated on failure (Phase 5/6)
+  applicationId   String
+  application     Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  repositoryId    String
+  repository      Repository  @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+}
+
+// ─── Agent Builder Module (formerly Drizzle-managed) ──────────
+
+// Agent Builder application — container for agents and orchestrations
+model BuilderApp {
+  id             String            @id @default(cuid())
+  name           String
+  description    String?
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @default(now())
+  agents         BuilderAgent[]
+  orchestrations Orchestration[]
+
+  @@map("applications")
+}
+
+// AI Agent — LLM-powered task executor with structured output
+model BuilderAgent {
+  id                  String              @id @default(cuid())
+  applicationId       String              @map("application_id")
+  application         BuilderApp          @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  slug                String              @unique
+  name                String
+  description         String?
+  systemPrompt        String              @map("system_prompt")
+  taskPrompt          String              @map("task_prompt")
+  outputSchema        Json?               @map("output_schema")
+  model               String              @default("gpt-4o-mini")
+  temperature         Float?              @default(0.7)
+  promptPlaceholders  Json?               @default("[]") @map("prompt_placeholders")
+  isActive            Boolean             @default(true) @map("is_active")
+  createdAt           DateTime            @default(now()) @map("created_at")
+  updatedAt           DateTime            @default(now()) @map("updated_at")
+  orchestrationSteps  OrchestrationStep[]
+  executionLogs       ExecutionLog[]
+
+  @@map("agents")
+}
+
+// Multi-agent orchestration — chains agents in sequence
+model Orchestration {
+  id             String              @id @default(cuid())
+  applicationId  String              @map("application_id")
+  application    BuilderApp          @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  slug           String              @unique
+  name           String
+  description    String?
+  isActive       Boolean             @default(true) @map("is_active")
+  createdAt      DateTime            @default(now()) @map("created_at")
+  updatedAt      DateTime            @default(now()) @map("updated_at")
+  steps          OrchestrationStep[]
+  executionLogs  ExecutionLog[]
+
+  @@map("orchestrations")
+}
+
+// Step in an orchestration — links to an agent with ordering
+model OrchestrationStep {
+  id              String        @id @default(cuid())
+  orchestrationId String        @map("orchestration_id")
+  orchestration   Orchestration @relation(fields: [orchestrationId], references: [id], onDelete: Cascade)
+  agentId         String        @map("agent_id")
+  agent           BuilderAgent  @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  stepOrder       Int           @map("step_order")
+  inputMapping    Json?         @map("input_mapping")
+  createdAt       DateTime      @default(now()) @map("created_at")
+
+  @@unique([orchestrationId, stepOrder], name: "orchestration_step_order_unique")
+  @@map("orchestration_steps")
+}
+
+// Execution log — records every agent/orchestration run with token usage
+model ExecutionLog {
+  id                  String         @id @default(cuid())
+  agentId             String?        @map("agent_id")
+  agent               BuilderAgent?  @relation(fields: [agentId], references: [id])
+  orchestrationId     String?        @map("orchestration_id")
+  orchestration       Orchestration? @relation(fields: [orchestrationId], references: [id])
+  orchestrationRunId  String?        @map("orchestration_run_id")
+  stepOrder           Int?           @map("step_order")
+  inputPayload        Json           @map("input_payload")
+  outputPayload       Json?          @map("output_payload")
+  status              String         @default("pending")
+  errorMessage        String?        @map("error_message")
+  model               String?
+  promptTokens        Int?           @map("prompt_tokens")
+  completionTokens    Int?           @map("completion_tokens")
+  totalTokens         Int?           @map("total_tokens")
+  durationMs          Int?           @map("duration_ms")
+  createdAt           DateTime       @default(now()) @map("created_at")
+
+  @@map("execution_logs")
+}
+
+// Model pricing — cost per 1K tokens for billing calculations
+model ModelPricing {
+  id               String   @id @default(cuid())
+  modelId          String   @unique @map("model_id")
+  displayName      String   @map("display_name")
+  inputPricePer1k  Decimal  @map("input_price_per_1k") @db.Decimal(10, 6)
+  outputPricePer1k Decimal  @map("output_price_per_1k") @db.Decimal(10, 6)
+  isActive         Boolean  @default(true) @map("is_active")
+  effectiveDate    DateTime @default(now()) @map("effective_date") @db.Date
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @default(now()) @map("updated_at")
+
+  @@map("model_pricing")
+}
+
+// ─── DevOps Module ─────────────────────────────────────────────
+
+// DevOps project — represents a registered application for CI/CD pipeline generation
+model DevOpsProject {
+  id              String         @id @default(cuid())
+  name            String         // Service/app name, e.g., "tli-case-service"
+  provider        String         // "github" or "ado"
+  repoUrl         String         // Repository URL
+  pat             String         // Encrypted via lib/encryption.ts (AES-256-GCM)
+  organization    String?        // Required for ADO, null for GitHub
+  triggerBranch   String         @default("main") // Branch that triggers the pipeline
+  appType         String         // "java", "node", "python"
+  buildTool       String         // "maven", "gradle", "npm", "pnpm", "pip"
+  // Monitoring configuration (optional — enabled per project)
+  monitoringEnabled Boolean        @default(false)
+  clusterApiUrl     String?        // K8s API server URL, e.g., "https://my-cluster.eastus.azmk8s.io"
+  clusterAuthToken  String?        // Encrypted service account token
+  monitorNamespace  String?        // K8s namespace to monitor, e.g., "default"
+  monitorDeployments String?       // JSON string: ["deployment-a", "deployment-b"]
+  pollIntervalSec   Int            @default(60)
+
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  pipelineRuns    PipelineRun[]
+  clusterSnapshots ClusterSnapshot[]
+  monitoringAlerts MonitoringAlert[]
+}
+
+// Kubernetes cluster health snapshot — captured on each poll cycle
+model ClusterSnapshot {
+  id              String       @id @default(cuid())
+  projectId       String
+  project         DevOpsProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  podStatuses     String?      // JSON: [{ name, status, ready, restarts, age }]
+  resourceUsage   String?      // JSON: [{ name, cpuUsage, cpuLimit, memUsage, memLimit }]
+  events          String?      // JSON: [{ type, reason, message, firstTimestamp, count }]
+  deploymentStatus String?     // JSON: [{ name, replicas, ready, available, unavailable }]
+  healthScore     Int          @default(100) // 0-100 computed health score
+
+  createdAt       DateTime     @default(now())
+}
+
+// Monitoring alert — generated when thresholds breached or anomalies detected
+model MonitoringAlert {
+  id              String       @id @default(cuid())
+  projectId       String
+  project         DevOpsProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  severity        String       // "critical", "warning", "info"
+  alertType       String       // "pod_crash", "oom_killed", "high_cpu", "high_memory", "deploy_degraded", "image_pull_error"
+  title           String
+  message         String
+  podName         String?      // Related pod, if applicable
+  acknowledged    Boolean      @default(false)
+  resolvedAt      DateTime?
+
+  createdAt       DateTime     @default(now())
+}
+
+// Pipeline run — a single YAML generation + PR creation run
+model PipelineRun {
+  id               String       @id @default(cuid())
+  status           String       @default("queued") // queued, in_progress, completed, failed
+  currentAgent     String?      // Active pipeline agent: "yaml_generator" or "pr_creator"
+
+  // Build configuration
+  agentPoolName    String       // e.g., "TLI-Agent-Linux"
+  variableGroup    String?      // ADO variable group name, e.g., "TLI-Service"
+  skipTests        Boolean      @default(false)
+  envVariables     String?      // JSON string: [{ key: "FOO", value: "$(FOO)" }]
+
+  // Docker configuration
+  dockerEnabled    Boolean      @default(false)
+  generateDockerfile Boolean    @default(false) // Whether to AI-generate a Dockerfile
+  generatedDockerfile String?   // The generated Dockerfile content
+  dockerfilePath   String?      @default(".") // Path to Dockerfile
+  registryUrl      String?      // e.g., "myregistry.azurecr.io"
+  registryUser     String?      // Encrypted — registry login username variable
+  registryToken    String?      // Encrypted — registry login token/password variable
+  imageName        String?      // Image naming pattern
+  artifactName     String?      // e.g., "tli-user-service-1.0.jar" — artifact to copy into Docker image
+  exposedPort      String?      // e.g., "8080" — port to expose in Dockerfile
+
+  // Deployment configuration
+  deployEnabled    Boolean      @default(false)
+  generateDeployManifest Boolean @default(false) // Whether to AI-generate a K8s deployment manifest
+  generatedDeployManifest String? // The generated K8s deployment manifest content
+  clusterName      String?      // Kubernetes cluster name
+  namespace        String?      // K8s namespace
+  deploymentName   String?      // K8s deployment resource name, e.g., "tli-case-service"
+  containerName    String?      // Container name within the pod, e.g., "tli-case-service"
+  deploymentFile   String?      // Path/filename for deployment manifest YAML
+  replicas         Int?         @default(1) // Number of pod replicas
+
+  // Output
+  generatedYaml    String?      // The generated azure-pipelines.yml content
+  prUrl            String?      // PR link created by PR Creator agent
+  errorMessage     String?      // Populated on failure
+
+  projectId        String
+  project          DevOpsProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+}

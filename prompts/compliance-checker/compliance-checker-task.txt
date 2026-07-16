@@ -1,0 +1,52 @@
+Review the following document against standard compliance requirements and identify any gaps.
+
+{document}
+
+## COMPLIANCE REQUIREMENTS TO CHECK:
+
+### Document Completeness:
+- Contains all required identification fields (document number, date, parties)
+- Has clear terms and conditions
+- Includes proper signatures or authorization
+- Contains effective dates and expiration/renewal terms
+
+### Financial Compliance:
+- All amounts are clearly stated with currency
+- Tax information is properly included
+- Payment terms are specified
+- No ambiguous or hidden charges
+
+### Legal Requirements:
+- Governing law is specified
+- Dispute resolution mechanism is defined
+- Liability limitations are reasonable and present
+- Confidentiality provisions exist where appropriate
+- Data protection / privacy clauses (if personal data is involved)
+
+### Operational Requirements:
+- Scope of work/services is clearly defined
+- Performance standards or SLAs are specified
+- Reporting requirements are outlined
+- Change management procedures exist
+
+### Risk Management:
+- Insurance requirements are specified
+- Force majeure provisions exist
+- Termination procedures are clear
+- Indemnification terms are balanced
+
+## SCORING GUIDE:
+- 90-100: Compliant - meets all critical requirements
+- 70-89: Partially compliant - minor gaps that should be addressed
+- 50-69: Partially compliant - significant gaps requiring attention
+- Below 50: Non-compliant - major requirements missing
+
+## INSTRUCTIONS:
+
+1. Review the document systematically against each requirement category
+2. For each check, cite specific evidence from the document
+3. Identify critical issues that must be resolved
+4. Provide actionable recommendations for improvement
+5. Calculate the overall compliance score
+
+Respond with your compliance review in the required JSON format.

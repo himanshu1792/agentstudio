@@ -1,0 +1,40 @@
+{
+  "type": "object",
+  "properties": {
+    "complianceScore": {
+      "type": "number",
+      "description": "Compliance percentage from 0 to 100"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["compliant", "partially_compliant", "non_compliant"],
+      "description": "Overall compliance status"
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "requirement": { "type": "string", "description": "The requirement being checked" },
+          "status": { "type": "string", "enum": ["met", "partially_met", "not_met", "not_applicable"] },
+          "evidence": { "type": "string", "description": "Evidence from the document" },
+          "note": { "type": "string", "description": "Additional context" }
+        },
+        "required": ["requirement", "status", "evidence", "note"]
+      },
+      "description": "Individual compliance checks"
+    },
+    "criticalIssues": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Must-fix items"
+    },
+    "recommendations": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Suggested improvements"
+    }
+  },
+  "required": ["complianceScore", "status", "checks", "criticalIssues", "recommendations"],
+  "additionalProperties": false
+}

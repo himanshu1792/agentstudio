@@ -1,0 +1,29 @@
+Classify the following document into the appropriate category.
+
+{document}
+
+## CLASSIFICATION CATEGORIES:
+
+| Category | Key Indicators |
+|----------|---------------|
+| invoice | Invoice number, line items, total due, payment terms, vendor info |
+| statement | Account number, period summary, running balance, transaction list |
+| reconciliation | Comparison columns, variance analysis, matching records, adjustments |
+| lease_agreement | Lease term, rental amount, landlord/tenant info, property description |
+| purchase_order | PO number, ordered items, delivery date, buyer authorization |
+| credit_memo | Credit number, refund amount, original invoice reference, reason for credit |
+| receipt | Payment confirmation, transaction ID, amount paid, date of payment |
+| contract | Parties involved, terms and conditions, signatures, effective dates |
+| correspondence | Salutation, body text, no financial data, informational purpose |
+
+## INSTRUCTIONS:
+
+1. Read the entire document carefully
+2. Identify key structural elements (headers, tables, numbered items)
+3. Look for category-specific identifiers (invoice numbers, PO numbers, account numbers)
+4. Assess the primary purpose of the document
+5. Assign the most fitting category
+6. Rate your confidence from 0.0 (very uncertain) to 1.0 (completely certain)
+7. Explain which specific elements led to your classification
+
+Respond with your classification in the required JSON format.

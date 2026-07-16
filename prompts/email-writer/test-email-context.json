@@ -1,0 +1,12 @@
+{
+  "context": {
+    "scenario": "invalid_document_not_invoice",
+    "documentType": "lease agreement",
+    "receivedFrom": "landlord",
+    "originalRequest": "invoice for January 2024 billing period",
+    "validationResult": {
+      "isInvoice": false,
+      "reason": "This document is not an invoice. It appears to be a lease agreement rather than a billing document. While it contains financial information about monthly rent amounts, it lacks essential invoice elements such as an invoice number, specific billing period, itemized charges for a particular time period, and a total amount due."
+    }
+  }
+}

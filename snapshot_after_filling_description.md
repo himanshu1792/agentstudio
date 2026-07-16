@@ -1,0 +1,128 @@
+- generic [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]:
+      - link "T TestUI Ops" [ref=e4] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e5]: T
+        - generic [ref=e6]: TestUI Ops
+      - generic [ref=e7]:
+        - link "Dashboard" [ref=e8] [cursor=pointer]:
+          - /url: /
+          - img [ref=e9]
+          - text: Dashboard
+        - link "Applications" [ref=e12] [cursor=pointer]:
+          - /url: /applications
+          - img [ref=e13]
+          - text: Applications
+        - link "Tickets" [ref=e17] [cursor=pointer]:
+          - /url: /tickets
+          - img [ref=e18]
+          - text: Tickets
+      - generic [ref=e21]:
+        - button "Search" [ref=e22]:
+          - img
+          - generic [ref=e23]: Search
+        - button "Notifications" [ref=e24]:
+          - img
+  - main [ref=e25]:
+    - generic [ref=e42]:
+      - generic [ref=e43]:
+        - generic [ref=e44]:
+          - generic [ref=e45]:
+            - img
+            - text: Service desk
+          - heading "Tickets" [level=1] [ref=e46]
+          - paragraph [ref=e47]: Triage requests, review impact, and keep support work moving.
+        - button "Show all" [ref=e48]:
+          - img
+          - text: Show all
+      - generic [ref=e49]:
+        - generic [ref=e51]:
+          - generic [ref=e52]:
+            - generic [ref=e53]: Total tickets
+            - generic [ref=e54]: "3"
+          - img [ref=e55]
+        - generic [ref=e59]:
+          - generic [ref=e60]:
+            - generic [ref=e61]: Urgent
+            - generic [ref=e62]: "1"
+          - img [ref=e63]
+        - generic [ref=e66]:
+          - generic [ref=e67]:
+            - generic [ref=e68]: Closed
+            - generic [ref=e69]: "1"
+          - img [ref=e70]
+      - generic [ref=e73]:
+        - generic [ref=e74]:
+          - generic [ref=e75]:
+            - generic [ref=e76]: Create Ticket
+            - generic [ref=e77]: Log the minimum details required for triage.
+          - generic [ref=e79]:
+            - generic [ref=e80]:
+              - generic [ref=e81]: Subject
+              - textbox "Brief summary" [ref=e82]: testing ticket
+            - generic [ref=e83]:
+              - generic [ref=e84]:
+                - generic [ref=e85]: Priority
+                - combobox [ref=e86]:
+                  - generic [ref=e87]: Medium
+                  - img: ▼
+                - textbox [ref=e88]: Medium
+              - generic [ref=e89]:
+                - generic [ref=e90]: Department
+                - combobox [ref=e91]:
+                  - generic [ref=e92]: Engineering
+                  - img: ▼
+                - textbox [ref=e93]: Engineering
+            - generic [ref=e94]:
+              - generic [ref=e95]: Description
+              - textbox "Describe the issue" [active] [ref=e96]: testing
+            - generic [ref=e97]:
+              - button "Open ticket" [ref=e98]:
+                - img
+                - text: Open ticket
+              - button "Clear" [ref=e99]:
+                - img
+                - text: Clear
+        - generic [ref=e100]:
+          - generic [ref=e102]:
+            - generic [ref=e103]:
+              - generic [ref=e104]: Ticket Queue
+              - generic [ref=e105]: 3 requests visible
+            - generic [ref=e106]:
+              - generic [ref=e107]:
+                - img
+                - textbox "Search tickets" [ref=e108]
+              - generic [ref=e109]:
+                - combobox [ref=e110]:
+                  - generic [ref=e111]: all
+                  - img: ▼
+                - textbox [ref=e112]: all
+          - generic [ref=e113]:
+            - button "TKT-101 Login issue Support High Open" [ref=e114]:
+              - generic [ref=e115]: TKT-101
+              - generic [ref=e116]:
+                - generic [ref=e117]: Login issue
+                - text: Support
+              - generic [ref=e118]:
+                - generic [ref=e119]: High
+                - generic [ref=e120]: Open
+            - button "TKT-102 Payment failed Finance Urgent Open" [ref=e121]:
+              - generic [ref=e122]: TKT-102
+              - generic [ref=e123]:
+                - generic [ref=e124]: Payment failed
+                - text: Finance
+              - generic [ref=e125]:
+                - generic [ref=e126]: Urgent
+                - generic [ref=e127]: Open
+            - button "TKT-103 Feature request Engineering Low Closed" [ref=e128]:
+              - generic [ref=e129]: TKT-103
+              - generic [ref=e130]:
+                - generic [ref=e131]: Feature request
+                - text: Engineering
+              - generic [ref=e132]:
+                - generic [ref=e133]: Low
+                - generic [ref=e134]: Closed
+  - button "Open Next.js Dev Tools" [ref=e37] [cursor=pointer]:
+    - img [ref=e38]
+  - alert [ref=e41]: TestUI Operations

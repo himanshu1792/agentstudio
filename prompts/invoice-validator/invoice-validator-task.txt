@@ -1,0 +1,77 @@
+Analyze the provided document and determine if it is a valid invoice.
+
+{document}
+
+## INVOICE IDENTIFICATION CRITERIA:
+
+### Characteristics that indicate a VALID INVOICE:
+- Contains invoice number or invoice ID (e.g., "Invoice #12345", "INV-2024-001")
+- Contains line items with descriptions and amounts
+- Contains total amount due or payable
+- Contains vendor/landlord information (company name, address)
+- Contains billing period or invoice date
+- Has structured financial data (charges, credits, subtotals, taxes)
+- File name contains keywords: "invoice", "bill", "statement", "INV"
+- Contains payment terms or due date
+- Has professional invoice formatting (headers, columns, totals)
+- Contains customer/client information
+- Shows itemized charges or services rendered
+
+### Characteristics that indicate NOT AN INVOICE:
+- Generic correspondence or letter
+- Contract documents or agreements
+- Lease agreements or rental contracts
+- General statements without itemized charges
+- Images or photos unrelated to billing
+- Blank or corrupted files
+- Email signatures or logos only
+- Marketing materials or brochures
+- Meeting notes or memos
+- Purchase orders (PO) without billing information
+
+## ANALYSIS INSTRUCTIONS:
+
+1. Examine the document content thoroughly
+2. Check for presence of invoice-specific elements (invoice number, line items, totals)
+3. Verify the document has financial transaction details
+4. Consider the overall structure and format
+5. Check file name for invoice-related keywords (if available)
+6. Determine if the document's primary purpose is billing/payment request
+
+## OUTPUT REQUIREMENTS:
+
+You must respond with a JSON object containing:
+- "isInvoice": true if the document is an invoice, false if it is not
+- "reason": A detailed explanation that includes:
+  * Key elements found (or missing) that support your determination
+  * Specific invoice characteristics identified
+  * Any red flags or concerning elements
+  * Overall confidence in your assessment
+
+## EXAMPLES:
+
+**Example 1 - Valid Invoice:**
+```json
+{
+  "isInvoice": true,
+  "reason": "This document is a valid invoice. It contains invoice number 'INV-2024-0567', itemized line items including 'Base Rent $5,000' and 'NNN Charges $1,200', a clear total amount due of $6,200, billing period of January 2024, vendor information (ABC Property Management), and payment terms (Net 30 days). The document has professional formatting with clear headers and a structured layout typical of commercial invoices."
+}
+```
+
+**Example 2 - Not an Invoice:**
+```json
+{
+  "isInvoice": false,
+  "reason": "This document is not an invoice. It appears to be a lease agreement rather than a billing document. While it contains financial information about monthly rent amounts, it lacks essential invoice elements such as an invoice number, specific billing period, itemized charges for a particular time period, and a total amount due. The document focuses on contractual terms and conditions rather than requesting payment for services rendered. No invoice-specific formatting or payment due date is present."
+}
+```
+
+**Example 3 - Not an Invoice (General Letter):**
+```json
+{
+  "isInvoice": false,
+  "reason": "This document is not an invoice. It is a general business correspondence letter discussing property maintenance issues. There are no financial charges, invoice numbers, line items, or billing information present. The document lacks all key invoice characteristics and appears to be informational communication rather than a payment request."
+}
+```
+
+Now analyze the provided document and respond with your determination in the required JSON format.

@@ -1,0 +1,64 @@
+Abstract the following lease document, extracting all critical business terms.
+
+{document}
+
+## ABSTRACTION GUIDELINES:
+
+### Party Information:
+- Full legal names of landlord and tenant
+- Addresses for both parties
+- Any guarantors mentioned
+
+### Premises Details:
+- Property address and suite/unit number
+- Rentable and usable square footage
+- Common area factor if mentioned
+- Permitted use restrictions
+
+### Term & Dates:
+- Lease commencement date
+- Rent commencement date (may differ from lease commencement)
+- Expiration date
+- Total term in months
+- Renewal options (number, length, notice requirements, rent terms)
+- Early termination rights
+
+### Rent Structure:
+- Base rent amount and payment frequency
+- Annual escalations (fixed %, CPI, fair market value)
+- Percentage rent thresholds and rates
+- Free rent or abatement periods
+
+### Operating Expenses:
+- CAM charges (tenant's share, cap, base year)
+- Real estate taxes (pass-through method)
+- Insurance requirements and responsibilities
+- Utility responsibilities
+
+### Financial Terms:
+- Security deposit amount and conditions for return
+- Tenant improvement allowance
+- Landlord work obligations
+- Late payment penalties
+
+### Key Dates Calendar:
+- Extract all significant dates into a chronological list
+- Include option exercise deadlines
+- Include notice requirement dates
+
+### Special Provisions:
+- Co-tenancy clauses
+- Exclusivity rights
+- Right of first refusal/offer
+- Assignment and subletting restrictions
+- Signage rights
+- Parking allocations
+
+## RULES:
+1. Extract only information explicitly stated in the document
+2. Use "Not specified" for missing fields rather than guessing
+3. Preserve exact dollar amounts and percentages
+4. Note any ambiguous or unclear terms
+5. Calculate total term in months if start and end dates are given
+
+Respond with your lease abstract in the required JSON format.

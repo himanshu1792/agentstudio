@@ -1,0 +1,47 @@
+{
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Meeting title or topic"
+    },
+    "date": {
+      "type": "string",
+      "description": "Meeting date"
+    },
+    "attendees": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "List of attendees"
+    },
+    "decisions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Decisions made during the meeting"
+    },
+    "actionItems": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "task": { "type": "string", "description": "What needs to be done" },
+          "owner": { "type": "string", "description": "Who is responsible" },
+          "deadline": { "type": "string", "description": "When it is due" }
+        },
+        "required": ["task", "owner", "deadline"]
+      },
+      "description": "List of action items with owners and deadlines"
+    },
+    "discussionPoints": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Key topics discussed"
+    },
+    "nextSteps": {
+      "type": "string",
+      "description": "What happens next"
+    }
+  },
+  "required": ["title", "date", "attendees", "decisions", "actionItems", "discussionPoints", "nextSteps"],
+  "additionalProperties": false
+}

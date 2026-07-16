@@ -1,0 +1,20 @@
+{
+  "type": "object",
+  "properties": {
+    "summary": {
+      "type": "string",
+      "description": "Concise paragraph summary of the document (2-4 sentences)"
+    },
+    "keyPoints": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "List of 3-7 key takeaways"
+    },
+    "documentType": {
+      "type": "string",
+      "description": "Classification of the document type"
+    }
+  },
+  "required": ["summary", "keyPoints", "documentType"],
+  "additionalProperties": false
+}

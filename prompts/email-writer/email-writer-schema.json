@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "properties": {
+    "emailBody": {
+      "type": "string",
+      "description": "The complete email text including salutation (Dear Team,) and closing (Regards, CBRE Team)"
+    }
+  },
+  "required": ["emailBody"],
+  "additionalProperties": false
+}

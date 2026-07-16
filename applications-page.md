@@ -1,0 +1,123 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - link "AgentStudio theme-check" [ref=e4] [cursor=pointer]:
+        - /url: /
+        - img [ref=e6]
+        - generic [ref=e9]:
+          - generic [ref=e10]: AgentStudio
+          - generic [ref=e11]: theme-check
+        - button "Collapse sidebar" [ref=e12]:
+          - img [ref=e13]
+      - navigation [ref=e15]:
+        - link "Home" [ref=e17] [cursor=pointer]:
+          - /url: /
+          - img [ref=e19]
+          - generic [ref=e24]: Home
+        - generic [ref=e25]:
+          - generic [ref=e26]: Products
+          - link "AI Testing" [ref=e27] [cursor=pointer]:
+            - /url: /testing
+            - img [ref=e29]
+            - generic [ref=e32]: AI Testing
+          - link "DevOps" [ref=e34] [cursor=pointer]:
+            - /url: /devops
+            - img [ref=e36]
+            - generic [ref=e40]: DevOps
+        - generic [ref=e41]:
+          - generic [ref=e42]: Agent Builder
+          - link "Applications" [ref=e43] [cursor=pointer]:
+            - /url: /create-agents
+            - img [ref=e45]
+            - generic [ref=e49]: Applications
+          - link "Agents" [ref=e50] [cursor=pointer]:
+            - /url: /create-agents
+            - img [ref=e52]
+            - generic [ref=e56]: Agents
+          - link "Orchestrations" [ref=e57] [cursor=pointer]:
+            - /url: /create-agents
+            - img [ref=e59]
+            - generic [ref=e64]: Orchestrations
+          - link "Playground" [ref=e65] [cursor=pointer]:
+            - /url: /create-agents
+            - img [ref=e67]
+            - generic [ref=e70]: Playground
+          - link "Marketplace" [ref=e71] [cursor=pointer]:
+            - /url: /create-agents
+            - img [ref=e73]
+            - generic [ref=e77]: Marketplace
+        - generic [ref=e78]:
+          - generic [ref=e79]: Settings
+          - link "Billing" [ref=e80] [cursor=pointer]:
+            - /url: /create-agents/settings/billing
+            - img [ref=e82]
+            - generic [ref=e85]: Billing
+          - link "Model Pricing" [ref=e86] [cursor=pointer]:
+            - /url: /create-agents/settings/model-pricing
+            - img [ref=e88]
+            - generic [ref=e90]: Model Pricing
+      - generic [ref=e92]:
+        - generic [ref=e93]: A
+        - generic [ref=e94]:
+          - generic [ref=e95]: admin@acme.com
+          - generic [ref=e96]:
+            - text: Pro Plan
+            - generic [ref=e97]: ·
+            - generic [ref=e98]: Active
+    - generic [ref=e99]:
+      - generic [ref=e100]:
+        - generic [ref=e101]:
+          - link "AgentStudio" [ref=e102] [cursor=pointer]:
+            - /url: /
+          - generic [ref=e103]: /
+          - generic [ref=e104]: Products
+          - generic [ref=e105]: /
+          - generic [ref=e106]: AI Testing
+        - generic [ref=e107]:
+          - button [ref=e108] [cursor=pointer]:
+            - img [ref=e109]
+          - generic [ref=e112]: U
+      - main [ref=e113]:
+        - generic [ref=e114]:
+          - generic [ref=e116]:
+            - generic [ref=e117]:
+              - img [ref=e119]
+              - heading "AI Testing Agent" [level=1] [ref=e122]
+            - paragraph [ref=e123]: Playwright script generation · Auto PR · Multi-agent pipeline
+          - generic [ref=e124]:
+            - link "Dashboard" [ref=e125] [cursor=pointer]:
+              - /url: /testing
+              - img [ref=e126]
+              - text: Dashboard
+            - link "Exploratory" [ref=e131] [cursor=pointer]:
+              - /url: /testing/regression-testing
+              - img [ref=e132]
+              - text: Exploratory
+            - link "E2E Testing" [ref=e135] [cursor=pointer]:
+              - /url: /testing/smoke-testing
+              - img [ref=e136]
+              - text: E2E Testing
+            - link "Run History" [ref=e139] [cursor=pointer]:
+              - /url: /testing/run-history
+              - img [ref=e140]
+              - text: Run History
+            - link "Applications" [active] [ref=e143] [cursor=pointer]:
+              - /url: /testing/applications
+              - img [ref=e144]
+              - text: Applications
+          - generic [ref=e208]:
+            - generic [ref=e209]:
+              - heading "Applications" [level=1] [ref=e210]
+              - paragraph [ref=e211]: Manage the applications you want to generate tests for.
+            - button "Add Application" [ref=e212]:
+              - img [ref=e213]
+              - text: Add Application
+          - link "Test http://localhost:3000/testing Created Apr 21, 2026" [ref=e215] [cursor=pointer]:
+            - /url: /applications/cmo8dilfi0000k0i51v64r8dr
+            - heading "Test" [level=3] [ref=e217]
+            - paragraph [ref=e218]: http://localhost:3000/testing
+            - generic [ref=e219]:
+              - img [ref=e220]
+              - generic [ref=e223]: Created Apr 21, 2026
+  - region "Notifications alt+T"
+  - alert [ref=e207]

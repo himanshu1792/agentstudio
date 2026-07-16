@@ -1,0 +1,41 @@
+Process the following raw meeting notes into structured meeting minutes.
+
+{notes}
+
+## PROCESSING GUIDELINES:
+
+### Attendee Extraction:
+- Look for names mentioned as present, attending, or participating
+- Include roles/titles if mentioned
+- Look for patterns like "attended by", "present:", "participants:"
+
+### Decision Extraction:
+- Identify definitive statements: "we decided", "agreed to", "approved", "will go with"
+- Distinguish from proposals or suggestions that weren't finalized
+- Each decision should be a clear, standalone statement
+
+### Action Item Extraction:
+- Look for task assignments: "[name] will...", "assigned to [name]", "[name] to follow up"
+- Identify deadlines: "by Friday", "next week", "end of month", specific dates
+- Flag items without clear owners as "Unassigned"
+- Be specific about what needs to be done
+
+### Discussion Points:
+- Capture the main topics discussed
+- Summarize key arguments or viewpoints raised
+- Note any concerns or risks mentioned
+- Keep each point concise (1-2 sentences)
+
+### Next Steps:
+- Look for follow-up meeting dates
+- Identify what needs to happen before the next meeting
+- Note any pending decisions or approvals needed
+
+## RULES:
+1. Do not invent information not present in the notes
+2. If something is ambiguous, note it as such
+3. Preserve specific numbers, dates, and names exactly
+4. Keep language professional and concise
+5. Order action items by urgency/deadline when possible
+
+Respond with your structured minutes in the required JSON format.

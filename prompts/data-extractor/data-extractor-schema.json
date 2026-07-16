@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "properties": {
+    "fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": { "type": "string", "description": "Field name" },
+          "value": { "type": "string", "description": "Extracted value" },
+          "confidence": { "type": "number", "description": "Confidence score 0.0-1.0" }
+        },
+        "required": ["label", "value", "confidence"]
+      },
+      "description": "Array of extracted data fields"
+    },
+    "documentSummary": {
+      "type": "string",
+      "description": "One-line summary of the document"
+    }
+  },
+  "required": ["fields", "documentSummary"],
+  "additionalProperties": false
+}

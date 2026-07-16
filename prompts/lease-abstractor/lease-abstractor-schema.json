@@ -1,0 +1,83 @@
+{
+  "type": "object",
+  "properties": {
+    "leaseType": {
+      "type": "string",
+      "description": "Type of lease (gross, net, triple_net, modified_gross, percentage)"
+    },
+    "parties": {
+      "type": "object",
+      "properties": {
+        "landlord": { "type": "string", "description": "Landlord name and address" },
+        "tenant": { "type": "string", "description": "Tenant name and address" }
+      },
+      "required": ["landlord", "tenant"]
+    },
+    "premises": {
+      "type": "object",
+      "properties": {
+        "address": { "type": "string" },
+        "suite": { "type": "string" },
+        "squareFootage": { "type": "string" }
+      },
+      "required": ["address", "suite", "squareFootage"]
+    },
+    "term": {
+      "type": "object",
+      "properties": {
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" },
+        "months": { "type": "number" },
+        "renewalOptions": { "type": "string" }
+      },
+      "required": ["startDate", "endDate", "months", "renewalOptions"]
+    },
+    "rent": {
+      "type": "object",
+      "properties": {
+        "baseRent": { "type": "string" },
+        "frequency": { "type": "string" },
+        "escalations": { "type": "string" },
+        "percentageRent": { "type": "string" }
+      },
+      "required": ["baseRent", "frequency", "escalations"]
+    },
+    "expenses": {
+      "type": "object",
+      "properties": {
+        "cam": { "type": "string" },
+        "taxes": { "type": "string" },
+        "insurance": { "type": "string" },
+        "utilities": { "type": "string" }
+      },
+      "required": ["cam", "taxes", "insurance", "utilities"]
+    },
+    "deposit": {
+      "type": "string",
+      "description": "Security deposit amount and terms"
+    },
+    "keyDates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": { "type": "string" },
+          "event": { "type": "string" }
+        },
+        "required": ["date", "event"]
+      },
+      "description": "Important dates"
+    },
+    "specialProvisions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Special clauses and provisions"
+    },
+    "summary": {
+      "type": "string",
+      "description": "Overview of the lease"
+    }
+  },
+  "required": ["leaseType", "parties", "premises", "term", "rent", "expenses", "deposit", "keyDates", "specialProvisions", "summary"],
+  "additionalProperties": false
+}

@@ -1,0 +1,471 @@
+@use "sass:color";
+
+// ═══════════════════════════════════════════════════════════════
+// AgentStudio – DevOps Module Theme (Teal/Cyan palette)
+// Scoped to the .devops-theme wrapper on /devops pages only.
+// ═══════════════════════════════════════════════════════════════
+
+// ─── 1. Color Palette ────────────────────────────────────────
+$do-primary:          #0D9488;
+$do-primary-hover:    #0F766E;
+$do-primary-light:    #CCFBF1;
+$do-primary-subtle:   #F0FDFA;
+
+$do-accent:           #0891B2;
+$do-accent-hover:     #0E7490;
+$do-accent-light:     #CFFAFE;
+
+$do-success:          #10B981;
+$do-success-light:    #D1FAE5;
+$do-warning:          #F59E0B;
+$do-warning-light:    #FEF3C7;
+$do-error:            #EF4444;
+$do-error-light:      #FEE2E2;
+
+// Neutrals
+$do-white:            #FFFFFF;
+$do-gray-50:          #F9FAFB;
+$do-gray-100:         #F3F4F6;
+$do-gray-200:         #E5E7EB;
+$do-gray-300:         #D1D5DB;
+$do-gray-400:         #9CA3AF;
+$do-gray-500:         #6B7280;
+$do-gray-600:         #4B5563;
+$do-gray-700:         #374151;
+$do-gray-800:         #1F2937;
+$do-gray-900:         #111827;
+
+$do-bg:               $do-gray-50;
+$do-surface:          $do-white;
+$do-text-heading:     $do-gray-900;
+$do-text-body:        $do-gray-700;
+$do-text-secondary:   $do-gray-500;
+$do-text-muted:       $do-gray-400;
+$do-text-inverse:     $do-white;
+$do-border:           $do-gray-200;
+$do-border-light:     $do-gray-100;
+$do-border-hover:     $do-gray-300;
+
+// Typography
+$do-font-family:      'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+$do-font-mono:        'JetBrains Mono', 'Fira Code', 'SF Mono', Consolas, monospace;
+
+// Sizing
+$do-text-xs:   0.75rem;
+$do-text-sm:   0.8125rem;
+$do-text-base: 0.875rem;
+$do-text-lg:   1.125rem;
+$do-text-xl:   1.25rem;
+$do-text-2xl:  1.5rem;
+
+$do-space-1:  0.25rem;
+$do-space-2:  0.5rem;
+$do-space-3:  0.75rem;
+$do-space-4:  1rem;
+$do-space-5:  1.25rem;
+$do-space-6:  1.5rem;
+$do-space-8:  2rem;
+$do-space-10: 2.5rem;
+$do-space-12: 3rem;
+
+$do-radius-sm:   0.375rem;
+$do-radius-md:   0.5rem;
+$do-radius-lg:   0.75rem;
+$do-radius-xl:   1rem;
+$do-radius-full: 9999px;
+
+$do-ease:         cubic-bezier(0.4, 0, 0.2, 1);
+$do-duration-fast: 150ms;
+$do-duration-base: 200ms;
+$do-duration-slow: 300ms;
+
+$do-shadow-xs:    0 1px 2px rgba(0, 0, 0, 0.04);
+$do-shadow-sm:    0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+$do-shadow-md:    0 4px 6px -1px rgba(0, 0, 0, 0.06), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
+$do-shadow-lg:    0 10px 15px -3px rgba(0, 0, 0, 0.06), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+$do-shadow-xl:    0 20px 25px -5px rgba(0, 0, 0, 0.06), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+$do-shadow-focus: 0 0 0 3px rgba($do-primary, 0.15);
+$do-shadow-primary: 0 4px 14px -3px rgba($do-primary, 0.25);
+
+// ─── Animations ────────────────────────────────────────────
+@keyframes do-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.8); opacity: 0; }
+}
+
+@keyframes do-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes nav-underline-in {
+  from { transform: translateX(-50%) scaleX(0); opacity: 0; }
+  to { transform: translateX(-50%) scaleX(1); opacity: 1; }
+}
+
+// ─── Component Styles (scoped) ────────────────────────────
+.devops-theme {
+  font-family: $do-font-family;
+  color: $do-text-body;
+  background: $do-bg;
+  min-height: 100vh;
+
+  &__main {
+    width: 100%;
+    padding: $do-space-6 $do-space-4;
+    @media (min-width: 640px) { padding: $do-space-6; }
+    @media (min-width: 1024px) { padding: $do-space-6 $do-space-10; }
+  }
+
+  // ── Navbar ──
+  &__nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(224, 242, 240, 0.9);
+    backdrop-filter: blur(16px) saturate(1.8);
+    -webkit-backdrop-filter: blur(16px) saturate(1.8);
+    box-shadow: $do-shadow-xl;
+  }
+
+  &__nav-inner {
+    display: flex;
+    align-items: center;
+    height: 3.5rem;
+    gap: $do-space-1;
+    padding: 0 $do-space-4;
+    @media (min-width: 640px) { padding: 0 $do-space-6; }
+    @media (min-width: 1024px) { padding: 0 $do-space-10; }
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: $do-space-2;
+    margin-right: $do-space-12;
+    text-decoration: none;
+    outline: none;
+
+    &-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      background: $do-primary;
+      color: $do-text-inverse;
+      border-radius: $do-radius-md;
+      box-shadow: $do-shadow-primary;
+      transition: box-shadow $do-duration-base $do-ease;
+    }
+
+    &:hover &-icon {
+      box-shadow: 0 6px 18px -3px rgba($do-primary, 0.35);
+    }
+
+    &-text {
+      font-size: $do-text-lg;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: $do-text-heading;
+    }
+
+    &-accent { color: $do-primary; }
+  }
+
+  &__nav-links {
+    display: flex;
+    align-items: stretch;
+    gap: $do-space-2;
+    height: 100%;
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: rgba($do-primary, 0.15);
+    }
+  }
+
+  &__nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 $do-space-4;
+    font-size: $do-text-sm;
+    font-weight: 500;
+    color: $do-text-secondary;
+    text-decoration: none;
+    transition: color $do-duration-base $do-ease;
+    z-index: 1;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: $do-primary;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform $do-duration-base $do-ease;
+    }
+
+    &:hover { color: $do-text-heading; }
+
+    &--active {
+      color: $do-primary;
+      font-weight: 600;
+
+      &::after { transform: scaleX(1); }
+    }
+
+    &-icon {
+      margin-right: $do-space-2;
+      display: inline-flex;
+      opacity: 0.8;
+    }
+  }
+
+  &__nav-back {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: $do-space-1;
+    font-size: $do-text-sm;
+    font-weight: 500;
+    color: $do-text-secondary;
+    text-decoration: none;
+    border-radius: $do-radius-md;
+    padding: $do-space-1 $do-space-3;
+    transition: color $do-duration-base $do-ease, background $do-duration-base $do-ease;
+
+    &:hover {
+      color: $do-text-heading;
+      background: rgba($do-primary, 0.06);
+    }
+  }
+
+  // ── Page Header ──
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: $do-space-4;
+  }
+
+  &__title {
+    font-size: $do-text-2xl;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: $do-text-heading;
+  }
+
+  &__subtitle {
+    margin-top: $do-space-1;
+    font-size: $do-text-sm;
+    color: $do-text-muted;
+    line-height: 1.625;
+  }
+
+  &__btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: $do-space-2;
+    height: 2.25rem;
+    padding: 0 $do-space-4;
+    background: $do-primary;
+    color: $do-text-inverse;
+    font-size: $do-text-sm;
+    font-weight: 500;
+    border: none;
+    border-radius: $do-radius-md;
+    box-shadow: $do-shadow-primary;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background $do-duration-fast $do-ease, box-shadow $do-duration-fast $do-ease, transform $do-duration-fast $do-ease;
+
+    &:hover {
+      background: $do-primary-hover;
+      box-shadow: 0 6px 18px -3px rgba($do-primary, 0.35);
+      transform: translateY(-1px);
+    }
+  }
+
+  // ── Cards ──
+  &__card {
+    background: $do-surface;
+    border: 1px solid $do-border-light;
+    border-radius: $do-radius-lg;
+    box-shadow: $do-shadow-sm;
+    overflow: hidden;
+  }
+
+  &__card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: $do-space-4 $do-space-5;
+    border-bottom: 1px solid $do-border-light;
+  }
+
+  &__card-title {
+    font-size: $do-text-base;
+    font-weight: 600;
+    color: $do-text-heading;
+  }
+
+  &__card-link {
+    font-size: $do-text-xs;
+    font-weight: 500;
+    color: $do-primary;
+    text-decoration: none;
+    &:hover { text-decoration: underline; }
+  }
+
+  &__card-body--centered {
+    padding: $do-space-8 $do-space-5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  // ── List Items ──
+  &__list-item {
+    display: flex;
+    align-items: center;
+    gap: $do-space-3;
+    padding: $do-space-3 $do-space-5;
+    border-bottom: 1px solid $do-border-light;
+    transition: background $do-duration-fast $do-ease;
+
+    &:last-child { border-bottom: none; }
+    &:hover { background: $do-gray-50; }
+  }
+
+  &__list-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: $do-radius-md;
+    background: $do-primary-light;
+    color: $do-primary;
+    font-size: $do-text-xs;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  &__list-title {
+    font-size: $do-text-sm;
+    font-weight: 500;
+    color: $do-text-heading;
+  }
+
+  &__list-meta {
+    font-size: $do-text-xs;
+    color: $do-text-muted;
+  }
+
+  &__list-time {
+    font-size: $do-text-xs;
+    color: $do-text-muted;
+    white-space: nowrap;
+  }
+
+  // ── Empty State ──
+  &__empty {
+    text-align: center;
+
+    &-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      background: $do-primary-light;
+      color: $do-primary;
+      border-radius: $do-radius-md;
+      margin-bottom: $do-space-3;
+    }
+
+    &-title {
+      font-size: $do-text-sm;
+      font-weight: 600;
+      color: $do-text-heading;
+      margin-bottom: $do-space-1;
+    }
+
+    &-desc {
+      font-size: $do-text-xs;
+      color: $do-text-muted;
+      line-height: 1.5;
+    }
+
+    &-action {
+      display: inline-flex;
+      align-items: center;
+      gap: $do-space-2;
+      margin-top: $do-space-4;
+      padding: $do-space-2 $do-space-4;
+      font-size: $do-text-sm;
+      font-weight: 500;
+      color: $do-primary;
+      background: $do-primary-light;
+      border-radius: $do-radius-md;
+      text-decoration: none;
+      transition: background $do-duration-fast $do-ease;
+
+      &:hover { background: color.adjust($do-primary-light, $lightness: -3%); }
+    }
+  }
+
+  // ── Badge ──
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: $do-space-1;
+    padding: $do-space-1 $do-space-2;
+    font-size: $do-text-xs;
+    font-weight: 500;
+    line-height: 1;
+    border-radius: $do-radius-full;
+    white-space: nowrap;
+  }
+
+  // ── Stats Cards ──
+  &__stat-card {
+    background: $do-surface;
+    border: 1px solid $do-border-light;
+    border-radius: $do-radius-lg;
+    padding: $do-space-5;
+    box-shadow: $do-shadow-sm;
+    transition: border-color $do-duration-base $do-ease, box-shadow $do-duration-slow $do-ease, transform $do-duration-base $do-ease;
+
+    &:hover {
+      border-color: $do-border-hover;
+      box-shadow: $do-shadow-lg;
+      transform: translateY(-2px);
+    }
+  }
+
+  &__stat-value {
+    font-size: $do-text-2xl;
+    font-weight: 700;
+    color: $do-text-heading;
+    letter-spacing: -0.025em;
+  }
+
+  &__stat-label {
+    font-size: $do-text-xs;
+    font-weight: 500;
+    color: $do-text-muted;
+    margin-top: $do-space-1;
+  }
+}

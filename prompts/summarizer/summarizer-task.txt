@@ -1,0 +1,38 @@
+Summarize the following document, extracting the most important information.
+
+{document}
+
+## SUMMARIZATION GUIDELINES:
+
+### Summary Paragraph:
+- Write 2-4 clear, concise sentences
+- Lead with the most important information
+- Include key figures, dates, or outcomes
+- Avoid vague language - be specific
+- Stay under 100 words
+
+### Key Points:
+- Extract 3-7 most important facts or takeaways
+- Each point should be self-contained and understandable on its own
+- Prioritize: decisions made, actions required, financial figures, deadlines
+- Use specific numbers and names where relevant
+- Order by importance (most critical first)
+
+### Document Type:
+- Identify the document category (e.g., "quarterly report", "meeting minutes", "policy update", "incident report", "proposal", "legal notice")
+
+## WHAT TO INCLUDE:
+- Core message or purpose of the document
+- Key decisions, outcomes, or conclusions
+- Important numbers, percentages, or financial data
+- Deadlines, dates, or time-sensitive information
+- People or organizations mentioned in key roles
+- Action items or next steps
+
+## WHAT TO EXCLUDE:
+- Boilerplate language or standard disclaimers
+- Redundant information
+- Minor details that don't affect understanding
+- Formatting artifacts
+
+Respond with your summary in the required JSON format.

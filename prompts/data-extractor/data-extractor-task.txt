@@ -1,0 +1,46 @@
+Extract all structured data fields from the following document.
+
+{document}
+
+## EXTRACTION TARGETS:
+
+Look for and extract any of the following field types:
+
+### Identifiers:
+- Document/Invoice/PO/Account numbers
+- Reference codes, transaction IDs
+- Tax IDs, EIN, SSN (last 4 only)
+
+### Parties:
+- Company names, person names
+- Addresses (street, city, state, ZIP)
+- Phone numbers, email addresses
+- Account holder information
+
+### Financial:
+- Amounts (totals, subtotals, taxes, discounts)
+- Currency information
+- Payment terms and due dates
+- Bank/routing information (partial only)
+
+### Dates:
+- Document date, due date, billing period
+- Start/end dates, effective dates
+
+### Other:
+- Line items with descriptions and amounts
+- Status indicators
+- Terms and conditions references
+- Quantities and units
+
+## RULES:
+
+1. Only extract data explicitly present in the document
+2. Use clear, descriptive labels for each field
+3. Preserve original formatting (e.g., "$1,234.56" not "1234.56")
+4. Rate confidence: 1.0 = clearly stated, 0.8 = very likely, 0.5 = inferred, below 0.5 = uncertain
+5. Do not fabricate or assume data not present in the text
+6. For addresses, extract as a single combined value
+7. Group related line items together
+
+Respond with your extracted data in the required JSON format.

@@ -1,0 +1,39 @@
+{
+  "type": "object",
+  "properties": {
+    "overallRisk": {
+      "type": "string",
+      "enum": ["low", "medium", "high", "critical"],
+      "description": "Overall risk level"
+    },
+    "riskScore": {
+      "type": "number",
+      "description": "Risk score from 0 (lowest) to 100 (highest)"
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "clause": { "type": "string", "description": "The problematic clause or section" },
+          "severity": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+          "issue": { "type": "string", "description": "Description of the risk" },
+          "recommendation": { "type": "string", "description": "Suggested action" }
+        },
+        "required": ["clause", "severity", "issue", "recommendation"]
+      },
+      "description": "List of identified risks"
+    },
+    "missingClauses": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Important clauses that are absent from the contract"
+    },
+    "summary": {
+      "type": "string",
+      "description": "Executive summary of risk findings"
+    }
+  },
+  "required": ["overallRisk", "riskScore", "risks", "missingClauses", "summary"],
+  "additionalProperties": false
+}

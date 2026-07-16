@@ -1,0 +1,1825 @@
+openapi: 3.0.3
+info:
+  title: Builder AI / Agent Studio API
+  description: |
+    REST API for the Builder AI Agent Studio platform.
+    Covers agent management, orchestrations, applications, playground execution,
+    model pricing, DevOps pipeline generation, cluster monitoring, and test runs.
+  version: 1.0.0
+
+servers:
+  - url: /api
+    description: Next.js API routes
+
+tags:
+  - name: Applications
+    description: Application CRUD and dashboard
+  - name: Agents
+    description: Agent CRUD within applications
+  - name: Orchestrations
+    description: Multi-agent orchestration CRUD within applications
+  - name: Agent Execution
+    description: Run agents by slug
+  - name: Orchestration Execution
+    description: Run orchestrations by slug
+  - name: Playground
+    description: Ad-hoc agent/orchestration execution with cost estimation
+  - name: Model Pricing
+    description: LLM model pricing management
+  - name: Runs
+    description: E2E test scenario runs
+  - name: Regression Runs
+    description: Exploratory / regression testing runs
+  - name: DevOps Projects
+    description: DevOps project management
+  - name: DevOps Runs
+    description: Pipeline run creation and streaming
+  - name: DevOps Monitoring
+    description: Kubernetes cluster monitoring, snapshots, and alerts
+
+paths:
+  # ─── Applications ──────────────────────────────────────────────
+  /applications:
+    get:
+      tags: [Applications]
+      summary: List all applications
+      operationId: listApplications
+      responses:
+        "200":
+          description: Array of applications with counts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ApplicationListItem"
+    post:
+      tags: [Applications]
+      summary: Create an application
+      operationId: createApplication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateApplicationRequest"
+      responses:
+        "201":
+          description: Created application
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Application"
+
+  /applications/dashboard:
+    get:
+      tags: [Applications]
+      summary: Dashboard aggregates for all applications
+      operationId: getApplicationsDashboard
+      responses:
+        "200":
+          description: Dashboard data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardResponse"
+
+  /applications/{appId}:
+    parameters:
+      - $ref: "#/components/parameters/appId"
+    get:
+      tags: [Applications]
+      summary: Get application by ID
+      operationId: getApplication
+      responses:
+        "200":
+          description: Application object
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Application"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    put:
+      tags: [Applications]
+      summary: Update an application
+      operationId: updateApplication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateApplicationRequest"
+      responses:
+        "200":
+          description: Updated application
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Application"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      tags: [Applications]
+      summary: Delete an application
+      operationId: deleteApplication
+      responses:
+        "200":
+          description: Deletion confirmed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /applications/{appId}/stats:
+    parameters:
+      - $ref: "#/components/parameters/appId"
+    get:
+      tags: [Applications]
+      summary: Get application statistics and performance metrics
+      operationId: getApplicationStats
+      responses:
+        "200":
+          description: Stats with agent/orchestration performance and execution trends
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApplicationStatsResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /applications/{appId}/billing:
+    parameters:
+      - $ref: "#/components/parameters/appId"
+    get:
+      tags: [Applications]
+      summary: Get billing data for an application
+      operationId: getApplicationBilling
+      parameters:
+        - name: month
+          in: query
+          description: "Billing month in YYYY-MM format (defaults to current month)"
+          required: false
+          schema:
+            type: string
+            pattern: "^\\d{4}-\\d{2}$"
+            example: "2026-05"
+      responses:
+        "200":
+          description: Billing breakdown
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BillingResponse"
+        "400":
+          description: Invalid month format
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  # ─── Agents ────────────────────────────────────────────────────
+  /applications/{appId}/agents:
+    parameters:
+      - $ref: "#/components/parameters/appId"
+    get:
+      tags: [Agents]
+      summary: List agents for an application
+      operationId: listAgents
+      responses:
+        "200":
+          description: Array of agents (ordered by createdAt desc)
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Agent"
+    post:
+      tags: [Agents]
+      summary: Create an agent
+      operationId: createAgent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateAgentRequest"
+      responses:
+        "201":
+          description: Created agent with endpoint URL
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AgentWithEndpoint"
+
+  /applications/{appId}/agents/{agentId}:
+    parameters:
+      - $ref: "#/components/parameters/appId"
+      - $ref: "#/components/parameters/agentId"
+    get:
+      tags: [Agents]
+      summary: Get agent by ID
+      operationId: getAgent
+      responses:
+        "200":
+          description: Agent with endpoint URL
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AgentWithEndpoint"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    put:
+      tags: [Agents]
+      summary: Update an agent
+      operationId: updateAgent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateAgentRequest"
+      responses:
+        "200":
+          description: Updated agent with endpoint URL
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AgentWithEndpoint"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      tags: [Agents]
+      summary: Delete an agent
+      operationId: deleteAgent
+      responses:
+        "200":
+          description: Deletion confirmed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /applications/{appId}/agents/{agentId}/logs:
+    parameters:
+      - $ref: "#/components/parameters/appId"
+      - $ref: "#/components/parameters/agentId"
+    get:
+      tags: [Agents]
+      summary: Get execution logs for an agent (last 100)
+      operationId: getAgentLogs
+      responses:
+        "200":
+          description: Array of execution logs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ExecutionLog"
+
+  # ─── Agent Execution ──────────────────────────────────────────
+  /agents/{slug}/run:
+    parameters:
+      - name: slug
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Agent slug (unique identifier)
+    post:
+      tags: [Agent Execution]
+      summary: Execute an agent by slug
+      operationId: runAgent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              description: Arbitrary JSON payload matching the agent's prompt placeholders
+      responses:
+        "200":
+          description: Agent execution result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AgentRunResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "400":
+          description: Agent is not active
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  # ─── Orchestrations ───────────────────────────────────────────
+  /applications/{appId}/orchestrations:
+    parameters:
+      - $ref: "#/components/parameters/appId"
+    get:
+      tags: [Orchestrations]
+      summary: List orchestrations for an application
+      operationId: listOrchestrations
+      responses:
+        "200":
+          description: Array of orchestrations with steps
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/OrchestrationWithSteps"
+    post:
+      tags: [Orchestrations]
+      summary: Create an orchestration
+      operationId: createOrchestration
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateOrchestrationRequest"
+      responses:
+        "201":
+          description: Created orchestration with steps
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrchestrationWithSteps"
+
+  /applications/{appId}/orchestrations/{orchId}:
+    parameters:
+      - $ref: "#/components/parameters/appId"
+      - $ref: "#/components/parameters/orchId"
+    get:
+      tags: [Orchestrations]
+      summary: Get orchestration by ID
+      operationId: getOrchestration
+      responses:
+        "200":
+          description: Orchestration with steps and endpoint URL
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrchestrationWithSteps"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    put:
+      tags: [Orchestrations]
+      summary: Update an orchestration
+      operationId: updateOrchestration
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateOrchestrationRequest"
+      responses:
+        "200":
+          description: Updated orchestration with steps
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrchestrationWithSteps"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      tags: [Orchestrations]
+      summary: Delete an orchestration
+      operationId: deleteOrchestration
+      responses:
+        "200":
+          description: Deletion confirmed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /applications/{appId}/orchestrations/{orchId}/logs:
+    parameters:
+      - $ref: "#/components/parameters/appId"
+      - $ref: "#/components/parameters/orchId"
+    get:
+      tags: [Orchestrations]
+      summary: Get execution logs for an orchestration (last 100)
+      operationId: getOrchestrationLogs
+      responses:
+        "200":
+          description: Array of execution logs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ExecutionLog"
+
+  # ─── Orchestration Execution ───────────────────────────────────
+  /orchestrations/{slug}/run:
+    parameters:
+      - name: slug
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Orchestration slug
+    post:
+      tags: [Orchestration Execution]
+      summary: Execute an orchestration by slug
+      operationId: runOrchestration
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              description: Arbitrary JSON payload for the first agent in the chain
+      responses:
+        "200":
+          description: Orchestration result with per-step details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrchestrationRunResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "400":
+          description: Orchestration is not active
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  # ─── Playground ────────────────────────────────────────────────
+  /playground/run:
+    post:
+      tags: [Playground]
+      summary: Run an agent or orchestration with cost estimation
+      operationId: playgroundRun
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PlaygroundRunRequest"
+      responses:
+        "200":
+          description: Execution result with token usage and cost
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlaygroundRunResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  # ─── Model Pricing ────────────────────────────────────────────
+  /model-pricing:
+    get:
+      tags: [Model Pricing]
+      summary: List all model pricing entries
+      operationId: listModelPricing
+      responses:
+        "200":
+          description: All model pricing records
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  models:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/ModelPricing"
+    post:
+      tags: [Model Pricing]
+      summary: Upsert a model pricing entry
+      operationId: upsertModelPricing
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpsertModelPricingRequest"
+      responses:
+        "201":
+          description: Upserted pricing record
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ModelPricing"
+
+  /model-pricing/seed:
+    post:
+      tags: [Model Pricing]
+      summary: Seed default model pricing data (idempotent)
+      operationId: seedModelPricing
+      responses:
+        "201":
+          description: Seeded models
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  seeded:
+                    type: integer
+                    description: Number of models seeded
+                  models:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/ModelPricing"
+
+  # ─── Runs (E2E Test Scenarios) ─────────────────────────────────
+  /runs:
+    post:
+      tags: [Runs]
+      summary: Create a new E2E test run
+      operationId: createRun
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateRunRequest"
+      responses:
+        "201":
+          description: Created run ID
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IdResponse"
+
+  /runs/{id}/stream:
+    parameters:
+      - $ref: "#/components/parameters/runId"
+    get:
+      tags: [Runs]
+      summary: Stream run progress via SSE
+      operationId: streamRun
+      responses:
+        "200":
+          description: Server-Sent Events stream
+          content:
+            text/event-stream:
+              schema:
+                type: string
+                description: "SSE events with types: error_event, done"
+
+  /runs/{id}/respond:
+    parameters:
+      - $ref: "#/components/parameters/runId"
+    post:
+      tags: [Runs]
+      summary: Respond to a pending run interaction
+      operationId: respondToRun
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RunRespondRequest"
+      responses:
+        "200":
+          description: Response accepted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                    example: true
+
+  # ─── Regression Runs ───────────────────────────────────────────
+  /regression-runs:
+    post:
+      tags: [Regression Runs]
+      summary: Create a new exploratory / regression test run
+      operationId: createRegressionRun
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateRegressionRunRequest"
+      responses:
+        "201":
+          description: Created run ID
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IdResponse"
+
+  /regression-runs/{id}/stream:
+    parameters:
+      - $ref: "#/components/parameters/runId"
+    get:
+      tags: [Regression Runs]
+      summary: Stream regression run progress via SSE
+      operationId: streamRegressionRun
+      responses:
+        "200":
+          description: Server-Sent Events stream
+          content:
+            text/event-stream:
+              schema:
+                type: string
+                description: SSE events for regression run progress
+
+  /regression-runs/{id}/respond:
+    parameters:
+      - $ref: "#/components/parameters/runId"
+    post:
+      tags: [Regression Runs]
+      summary: Accept or reject a regression test plan
+      operationId: respondToRegressionRun
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegressionRespondRequest"
+      responses:
+        "200":
+          description: Response accepted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                    example: true
+
+  # ─── DevOps Projects ──────────────────────────────────────────
+  /devops-projects:
+    get:
+      tags: [DevOps Projects]
+      summary: List all DevOps projects
+      operationId: listDevOpsProjects
+      responses:
+        "200":
+          description: Array of DevOps projects
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/DevOpsProject"
+    post:
+      tags: [DevOps Projects]
+      summary: Create a DevOps project
+      operationId: createDevOpsProject
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateDevOpsProjectRequest"
+      responses:
+        "201":
+          description: Created project
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DevOpsProject"
+
+  /devops-projects/{id}:
+    parameters:
+      - $ref: "#/components/parameters/projectId"
+    get:
+      tags: [DevOps Projects]
+      summary: Get a DevOps project by ID
+      operationId: getDevOpsProject
+      responses:
+        "200":
+          description: Project (PAT masked)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DevOpsProject"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    patch:
+      tags: [DevOps Projects]
+      summary: Update a DevOps project
+      operationId: updateDevOpsProject
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateDevOpsProjectRequest"
+      responses:
+        "200":
+          description: Updated project
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DevOpsProject"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      tags: [DevOps Projects]
+      summary: Delete a DevOps project
+      operationId: deleteDevOpsProject
+      responses:
+        "200":
+          description: Deletion confirmed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  # ─── DevOps Runs ──────────────────────────────────────────────
+  /devops-runs:
+    post:
+      tags: [DevOps Runs]
+      summary: Create a pipeline run
+      operationId: createDevOpsRun
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateDevOpsRunRequest"
+      responses:
+        "201":
+          description: Created run ID
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IdResponse"
+
+  /devops-runs/{id}/stream:
+    parameters:
+      - $ref: "#/components/parameters/runId"
+    get:
+      tags: [DevOps Runs]
+      summary: Stream pipeline run progress via SSE
+      operationId: streamDevOpsRun
+      responses:
+        "200":
+          description: Server-Sent Events stream
+          content:
+            text/event-stream:
+              schema:
+                type: string
+                description: "SSE events with types: error_event, done"
+
+  # ─── DevOps Monitoring ────────────────────────────────────────
+  /devops-monitoring/{projectId}:
+    parameters:
+      - $ref: "#/components/parameters/monitoringProjectId"
+    get:
+      tags: [DevOps Monitoring]
+      summary: Get monitoring configuration and stats
+      operationId: getMonitoringConfig
+      responses:
+        "200":
+          description: Config and dashboard stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MonitoringConfigResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    post:
+      tags: [DevOps Monitoring]
+      summary: Create or update monitoring configuration
+      operationId: upsertMonitoringConfig
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpsertMonitoringConfigRequest"
+      responses:
+        "200":
+          description: Configuration saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /devops-monitoring/{projectId}/snapshot:
+    parameters:
+      - $ref: "#/components/parameters/monitoringProjectId"
+    get:
+      tags: [DevOps Monitoring]
+      summary: Get cluster snapshot or snapshot history
+      operationId: getClusterSnapshot
+      parameters:
+        - name: history
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: ["true", "false"]
+          description: If "true", returns snapshot history instead of latest
+      responses:
+        "200":
+          description: Snapshot data or history
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/SnapshotResponse"
+                  - $ref: "#/components/schemas/SnapshotHistoryResponse"
+    post:
+      tags: [DevOps Monitoring]
+      summary: Trigger a manual cluster snapshot
+      operationId: triggerSnapshot
+      responses:
+        "200":
+          description: Snapshot result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+                  message:
+                    type: string
+
+  /devops-monitoring/{projectId}/alerts:
+    parameters:
+      - $ref: "#/components/parameters/monitoringProjectId"
+    get:
+      tags: [DevOps Monitoring]
+      summary: Get monitoring alerts for a project
+      operationId: getProjectAlerts
+      parameters:
+        - name: all
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: ["true", "false"]
+          description: "If \"true\", returns 50 most recent alerts; otherwise only active (unresolved)"
+      responses:
+        "200":
+          description: Alert list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  alerts:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/MonitoringAlert"
+
+  /devops-monitoring/alerts/{alertId}:
+    parameters:
+      - name: alertId
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Alert ID
+    patch:
+      tags: [DevOps Monitoring]
+      summary: Acknowledge or resolve an alert
+      operationId: updateAlert
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateAlertRequest"
+      responses:
+        "200":
+          description: Alert updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+        "400":
+          description: Invalid action
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+# ─── Components ──────────────────────────────────────────────────
+components:
+  parameters:
+    appId:
+      name: appId
+      in: path
+      required: true
+      schema:
+        type: string
+      description: Application ID (CUID)
+    agentId:
+      name: agentId
+      in: path
+      required: true
+      schema:
+        type: string
+      description: Agent ID (CUID)
+    orchId:
+      name: orchId
+      in: path
+      required: true
+      schema:
+        type: string
+      description: Orchestration ID (CUID)
+    runId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+      description: Run / Scenario ID (CUID)
+    projectId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+      description: DevOps project ID (CUID)
+    monitoringProjectId:
+      name: projectId
+      in: path
+      required: true
+      schema:
+        type: string
+      description: DevOps project ID for monitoring
+
+  responses:
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+
+  schemas:
+    # ── Shared ──────────────────────────────────────────────────
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required: [error]
+
+    MessageResponse:
+      type: object
+      properties:
+        message:
+          type: string
+      required: [message]
+
+    IdResponse:
+      type: object
+      properties:
+        id:
+          type: string
+      required: [id]
+
+    # ── Applications ────────────────────────────────────────────
+    Application:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    ApplicationListItem:
+      allOf:
+        - $ref: "#/components/schemas/Application"
+        - type: object
+          properties:
+            agentCount:
+              type: integer
+            orchestrationCount:
+              type: integer
+            runCount:
+              type: integer
+
+    CreateApplicationRequest:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+
+    UpdateApplicationRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+
+    DashboardResponse:
+      type: object
+      properties:
+        totals:
+          type: object
+          properties:
+            applications:
+              type: integer
+            activeApplications:
+              type: integer
+            totalAgents:
+              type: integer
+            totalOrchestrations:
+              type: integer
+            totalRuns:
+              type: integer
+            successRate:
+              type: number
+              description: Percentage (0-100)
+            costMtd:
+              type: number
+              description: Month-to-date cost in dollars
+        applications:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              name:
+                type: string
+              description:
+                type: string
+                nullable: true
+              createdAt:
+                type: string
+                format: date-time
+              agentCount:
+                type: integer
+              orchestrationCount:
+                type: integer
+              runs:
+                type: integer
+              successPct:
+                type: number
+              costMtd:
+                type: number
+              status:
+                type: string
+                enum: [active, paused]
+        agentPerformance:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              name:
+                type: string
+              runs:
+                type: integer
+
+    ApplicationStatsResponse:
+      type: object
+      properties:
+        application:
+          $ref: "#/components/schemas/Application"
+        summary:
+          type: object
+          properties:
+            totalAgents:
+              type: integer
+            totalOrchestrations:
+              type: integer
+            totalRuns:
+              type: integer
+            successRate:
+              type: string
+              description: Percentage as string
+            avgResponseTimeMs:
+              type: number
+            costMtd:
+              type: string
+              description: Formatted dollar amount
+        agentPerformance:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              name:
+                type: string
+              slug:
+                type: string
+              isActive:
+                type: boolean
+              totalRuns:
+                type: integer
+              successRuns:
+                type: integer
+              failedRuns:
+                type: integer
+              avgDurationMs:
+                type: number
+              lastRunAt:
+                type: string
+                format: date-time
+                nullable: true
+        orchestrationPerformance:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              name:
+                type: string
+              slug:
+                type: string
+              isActive:
+                type: boolean
+              totalRuns:
+                type: integer
+              successRuns:
+                type: integer
+              avgDurationMs:
+                type: number
+              lastRunAt:
+                type: string
+                format: date-time
+                nullable: true
+        executionsOverTime:
+          type: array
+          items:
+            type: object
+            properties:
+              date:
+                type: string
+                description: "YYYY-MM-DD"
+              completed:
+                type: integer
+              failed:
+                type: integer
+
+    BillingResponse:
+      type: object
+      description: Billing breakdown returned by calculateBilling
+
+    # ── Agents ──────────────────────────────────────────────────
+    Agent:
+      type: object
+      properties:
+        id:
+          type: string
+        applicationId:
+          type: string
+        slug:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true
+        systemPrompt:
+          type: string
+        taskPrompt:
+          type: string
+        outputSchema:
+          type: object
+          nullable: true
+        model:
+          type: string
+          example: gpt-4o-mini
+        temperature:
+          type: number
+          example: 0.7
+        promptPlaceholders:
+          type: array
+          items:
+            type: string
+        isActive:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    AgentWithEndpoint:
+      allOf:
+        - $ref: "#/components/schemas/Agent"
+        - type: object
+          properties:
+            endpointUrl:
+              type: string
+              example: /api/agents/my-agent/run
+
+    CreateAgentRequest:
+      type: object
+      required: [name, systemPrompt, taskPrompt, model]
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        systemPrompt:
+          type: string
+        taskPrompt:
+          type: string
+        outputSchema:
+          type: object
+          nullable: true
+        model:
+          type: string
+          example: gpt-4o-mini
+        temperature:
+          type: number
+          default: 0.7
+        isActive:
+          type: boolean
+          default: true
+
+    UpdateAgentRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        systemPrompt:
+          type: string
+        taskPrompt:
+          type: string
+        outputSchema:
+          type: object
+          nullable: true
+        model:
+          type: string
+        temperature:
+          type: number
+        isActive:
+          type: boolean
+
+    AgentRunResponse:
+      type: object
+      properties:
+        tokensUsed:
+          type: object
+          properties:
+            prompt:
+              type: integer
+            completion:
+              type: integer
+        status:
+          type: string
+        result:
+          description: Structured output based on agent's outputSchema
+
+    # ── Orchestrations ──────────────────────────────────────────
+    OrchestrationStep:
+      type: object
+      properties:
+        id:
+          type: string
+        stepOrder:
+          type: integer
+        agentId:
+          type: string
+        agentName:
+          type: string
+        agentSlug:
+          type: string
+        inputMapping:
+          type: object
+          nullable: true
+
+    OrchestrationWithSteps:
+      type: object
+      properties:
+        id:
+          type: string
+        applicationId:
+          type: string
+        slug:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true
+        isActive:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        endpointUrl:
+          type: string
+          example: /api/orchestrations/my-orch/run
+        steps:
+          type: array
+          items:
+            $ref: "#/components/schemas/OrchestrationStep"
+
+    CreateOrchestrationRequest:
+      type: object
+      required: [name, steps]
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        steps:
+          type: array
+          items:
+            type: object
+            required: [agentId, stepOrder]
+            properties:
+              agentId:
+                type: string
+              stepOrder:
+                type: integer
+              inputMapping:
+                type: object
+
+    UpdateOrchestrationRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        isActive:
+          type: boolean
+        steps:
+          type: array
+          items:
+            type: object
+            required: [agentId, stepOrder]
+            properties:
+              agentId:
+                type: string
+              stepOrder:
+                type: integer
+              inputMapping:
+                type: object
+
+    OrchestrationRunResponse:
+      type: object
+      properties:
+        steps:
+          type: array
+          items:
+            type: object
+            properties:
+              agentId:
+                type: string
+              result:
+                description: Agent output for this step
+              status:
+                type: string
+        success:
+          type: boolean
+        failedStep:
+          type: object
+          nullable: true
+          properties:
+            order:
+              type: integer
+            error:
+              type: string
+
+    # ── Execution Logs ──────────────────────────────────────────
+    ExecutionLog:
+      type: object
+      properties:
+        id:
+          type: string
+        agentId:
+          type: string
+          nullable: true
+        orchestrationId:
+          type: string
+          nullable: true
+        orchestrationRunId:
+          type: string
+          nullable: true
+        stepOrder:
+          type: integer
+          nullable: true
+        inputPayload:
+          type: object
+        outputPayload:
+          type: object
+          nullable: true
+        status:
+          type: string
+        errorMessage:
+          type: string
+          nullable: true
+        model:
+          type: string
+          nullable: true
+        promptTokens:
+          type: integer
+          nullable: true
+        completionTokens:
+          type: integer
+          nullable: true
+        totalTokens:
+          type: integer
+          nullable: true
+        durationMs:
+          type: integer
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+
+    # ── Playground ──────────────────────────────────────────────
+    PlaygroundRunRequest:
+      type: object
+      required: [type]
+      properties:
+        type:
+          type: string
+          enum: [agent, orchestration]
+        agentId:
+          type: string
+          description: Required when type=agent
+        orchestrationId:
+          type: string
+          description: Required when type=orchestration
+        payload:
+          type: object
+          description: Arbitrary input payload
+
+    PlaygroundRunResponse:
+      type: object
+      properties:
+        tokensUsed:
+          type: object
+          properties:
+            prompt:
+              type: integer
+            completion:
+              type: integer
+        estimatedCost:
+          type: string
+          description: Formatted cost string (e.g. "$0.01")
+        status:
+          type: string
+        steps:
+          type: array
+          description: Present for orchestration runs
+          items:
+            type: object
+            properties:
+              agentId:
+                type: string
+              tokensUsed:
+                type: integer
+
+    # ── Model Pricing ───────────────────────────────────────────
+    ModelPricing:
+      type: object
+      properties:
+        modelId:
+          type: string
+          example: gpt-4o-mini
+        displayName:
+          type: string
+          example: GPT-4o Mini
+        inputPricePer1k:
+          type: number
+          format: double
+          description: Price per 1K input tokens (6-decimal precision)
+          example: 0.00015
+        outputPricePer1k:
+          type: number
+          format: double
+          description: Price per 1K output tokens (6-decimal precision)
+          example: 0.0006
+        isActive:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    UpsertModelPricingRequest:
+      type: object
+      required: [modelId, displayName, inputPricePer1k, outputPricePer1k]
+      properties:
+        modelId:
+          type: string
+        displayName:
+          type: string
+        inputPricePer1k:
+          type: number
+        outputPricePer1k:
+          type: number
+        isActive:
+          type: boolean
+          default: true
+
+    # ── Runs ────────────────────────────────────────────────────
+    CreateRunRequest:
+      type: object
+      required: [inputText, applicationId, repositoryId]
+      properties:
+        inputText:
+          type: string
+          description: Plain-English scenario description
+        applicationId:
+          type: string
+        repositoryId:
+          type: string
+        adoTicket:
+          type: string
+          description: Azure DevOps ticket reference (optional)
+
+    RunRespondRequest:
+      type: object
+      required: [type]
+      properties:
+        type:
+          type: string
+          enum: [answer, accept_prompt, reject_prompt]
+        answer:
+          type: string
+          description: Required when type=answer
+        reason:
+          type: string
+          description: Required when type=reject_prompt
+
+    # ── Regression Runs ─────────────────────────────────────────
+    CreateRegressionRunRequest:
+      type: object
+      required: [targetUrl, applicationId, repositoryId]
+      properties:
+        targetUrl:
+          type: string
+          description: URL to test
+        applicationId:
+          type: string
+        repositoryId:
+          type: string
+
+    RegressionRespondRequest:
+      type: object
+      required: [type]
+      properties:
+        type:
+          type: string
+          enum: [accept_plan, reject_plan]
+        reason:
+          type: string
+          description: Required when type=reject_plan
+
+    # ── DevOps Projects ─────────────────────────────────────────
+    DevOpsProject:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        provider:
+          type: string
+          enum: [github, ado]
+        repoUrl:
+          type: string
+        pat:
+          type: string
+          description: Masked as "••••••••" in responses
+        organization:
+          type: string
+          nullable: true
+        triggerBranch:
+          type: string
+          default: main
+        appType:
+          type: string
+          enum: [java, node, python]
+        buildTool:
+          type: string
+          enum: [maven, gradle, npm, pnpm, pip]
+        monitoringEnabled:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    CreateDevOpsProjectRequest:
+      type: object
+      required: [name, provider, repoUrl, pat, appType, buildTool]
+      properties:
+        name:
+          type: string
+        provider:
+          type: string
+          enum: [github, ado]
+        repoUrl:
+          type: string
+        pat:
+          type: string
+        organization:
+          type: string
+          nullable: true
+        triggerBranch:
+          type: string
+          default: main
+        appType:
+          type: string
+          enum: [java, node, python]
+        buildTool:
+          type: string
+          enum: [maven, gradle, npm, pnpm, pip]
+
+    UpdateDevOpsProjectRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        provider:
+          type: string
+        repoUrl:
+          type: string
+        pat:
+          type: string
+        organization:
+          type: string
+          nullable: true
+        triggerBranch:
+          type: string
+        appType:
+          type: string
+        buildTool:
+          type: string
+
+    # ── DevOps Runs ─────────────────────────────────────────────
+    CreateDevOpsRunRequest:
+      type: object
+      required: [projectId]
+      properties:
+        projectId:
+          type: string
+          description: DevOps project to run pipeline for
+
+    # ── DevOps Monitoring ───────────────────────────────────────
+    MonitoringConfigResponse:
+      type: object
+      properties:
+        config:
+          type: object
+          properties:
+            monitoringEnabled:
+              type: boolean
+            clusterApiUrl:
+              type: string
+            clusterAuthToken:
+              type: string
+              description: Masked in responses
+            monitorNamespace:
+              type: string
+            monitorDeployments:
+              type: array
+              items:
+                type: string
+            pollIntervalSec:
+              type: integer
+        stats:
+          type: object
+          description: Dashboard statistics
+
+    UpsertMonitoringConfigRequest:
+      type: object
+      required: [monitoringEnabled]
+      properties:
+        monitoringEnabled:
+          type: boolean
+        clusterApiUrl:
+          type: string
+          description: Required when monitoringEnabled=true
+        clusterAuthToken:
+          type: string
+          description: Required when monitoringEnabled=true
+        monitorNamespace:
+          type: string
+          description: Required when monitoringEnabled=true
+        monitorDeployments:
+          type: array
+          items:
+            type: string
+        pollIntervalSec:
+          type: integer
+          default: 60
+
+    SnapshotResponse:
+      type: object
+      properties:
+        snapshot:
+          type: object
+          properties:
+            podStatuses:
+              type: array
+              items:
+                type: object
+            resourceUsage:
+              type: array
+              items:
+                type: object
+            events:
+              type: array
+              items:
+                type: object
+            deploymentStatus:
+              type: array
+              items:
+                type: object
+
+    SnapshotHistoryResponse:
+      type: object
+      properties:
+        history:
+          type: array
+          items:
+            $ref: "#/components/schemas/SnapshotResponse"
+
+    MonitoringAlert:
+      type: object
+      properties:
+        id:
+          type: string
+        projectId:
+          type: string
+        severity:
+          type: string
+          enum: [critical, warning, info]
+        alertType:
+          type: string
+          enum:
+            - pod_crash
+            - oom_killed
+            - high_cpu
+            - high_memory
+            - deploy_degraded
+            - image_pull_error
+        title:
+          type: string
+        message:
+          type: string
+        podName:
+          type: string
+          nullable: true
+        acknowledged:
+          type: boolean
+        resolvedAt:
+          type: string
+          format: date-time
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+
+    UpdateAlertRequest:
+      type: object
+      required: [action]
+      properties:
+        action:
+          type: string
+          enum: [acknowledge, resolve]

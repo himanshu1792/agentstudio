@@ -1,0 +1,20 @@
+{
+  "type": "object",
+  "properties": {
+    "category": {
+      "type": "string",
+      "enum": ["invoice", "statement", "reconciliation", "lease_agreement", "purchase_order", "credit_memo", "receipt", "contract", "correspondence"],
+      "description": "The document category"
+    },
+    "confidence": {
+      "type": "number",
+      "description": "Confidence score from 0.0 to 1.0"
+    },
+    "reasoning": {
+      "type": "string",
+      "description": "Detailed explanation for the classification"
+    }
+  },
+  "required": ["category", "confidence", "reasoning"],
+  "additionalProperties": false
+}

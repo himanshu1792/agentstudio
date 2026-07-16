@@ -1,0 +1,15 @@
+{
+  "type": "object",
+  "properties": {
+    "isInvoice": {
+      "type": "boolean",
+      "description": "True if the document is a valid invoice, false otherwise"
+    },
+    "reason": {
+      "type": "string",
+      "description": "Detailed explanation of why the document was determined to be an invoice or not, including specific elements found or missing"
+    }
+  },
+  "required": ["isInvoice", "reason"],
+  "additionalProperties": false
+}

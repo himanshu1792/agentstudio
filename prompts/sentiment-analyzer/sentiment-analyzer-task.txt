@@ -1,0 +1,29 @@
+Analyze the following text for sentiment, emotions, and key themes.
+
+{text}
+
+## ANALYSIS FRAMEWORK:
+
+### Sentiment Classification:
+- **positive**: Predominantly favorable language, praise, satisfaction, or enthusiasm
+- **negative**: Predominantly unfavorable language, complaints, dissatisfaction, or criticism
+- **neutral**: Factual, objective, or balanced language without strong sentiment
+- **mixed**: Contains both significant positive and negative elements
+
+### Emotion Detection:
+Identify specific emotions present in the text:
+- satisfaction, joy, gratitude, excitement, relief (positive emotions)
+- frustration, anger, disappointment, confusion, anxiety, urgency (negative emotions)
+- indifference, curiosity, surprise (neutral emotions)
+
+### Theme Extraction:
+Identify the main topics or subjects being discussed (e.g., "product quality", "customer service", "pricing", "delivery", "user experience").
+
+### Scoring:
+- -1.0 to -0.6: Strongly negative
+- -0.6 to -0.2: Moderately negative
+- -0.2 to 0.2: Neutral
+- 0.2 to 0.6: Moderately positive
+- 0.6 to 1.0: Strongly positive
+
+Respond with your analysis in the required JSON format.

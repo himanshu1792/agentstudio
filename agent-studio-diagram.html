@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Agent Studio Architecture</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { background: #0d1117; display: flex; flex-direction: column; align-items: center; padding: 40px 30px; font-family: 'Segoe UI', sans-serif; min-height: 100vh; }
+    h1 { color: #e6edf3; margin-bottom: 8px; font-size: 22px; font-weight: 700; letter-spacing: 0.5px; }
+    p.sub { color: #8b949e; font-size: 13px; margin-bottom: 28px; }
+    #diagram-container { background: #0d1117; padding: 24px; border-radius: 16px; border: 1px solid #21262d; box-shadow: 0 8px 32px rgba(0,0,0,0.6); max-width: 100%; overflow-x: auto; }
+    .btn-row { display: flex; gap: 12px; margin-top: 28px; }
+    button {
+      padding: 10px 28px; border: none; border-radius: 8px;
+      font-size: 13px; font-weight: 700; cursor: pointer; letter-spacing: 0.3px;
+      transition: transform 0.1s, opacity 0.2s;
+    }
+    #btn-svg { background: #6e40c9; color: #fff; box-shadow: 0 2px 8px rgba(110,64,201,0.4); }
+    #btn-png { background: #1a7f64; color: #fff; box-shadow: 0 2px 8px rgba(26,127,100,0.4); }
+    button:hover { opacity: 0.88; transform: translateY(-1px); }
+  </style>
+</head>
+<body>
+  <h1>Agent Studio — Architecture Diagram</h1>
+  <p class="sub">Unified AI Agent Platform · Testing · DevOps · Agent Builder</p>
+  <div id="diagram-container">
+    <div class="mermaid">
+flowchart TB
+    U(["🧑‍💻 User"])
+    AS(["🤖 Agent Studio — Unified AI Agent Platform"])
+    U --> AS
+    AS --> T_HEAD
+    AS --> D_HEAD
+    AS --> B_HEAD
+
+    subgraph T[" "]
+        direction TB
+        T_HEAD(["🧪 Testing Agent"])
+        E3E_LBL(["── E3E Workflow ──"])
+        E3E_IN(["📥 User Instructions or ADO Acceptance Criteria"])
+        E3E_ANALYST(["🕵️ Analyst"])
+        E3E_PROMPT(["✨ Prompt Generator"])
+        E3E_WRITER(["🧾 Script Writer via Playwright MCP"])
+        E3E_HEALER(["🩺 Healer"])
+        E3E_PR(["🔀 PR Created"])
+        EXP_LBL(["── Exploratory Workflow ──"])
+        EXP_PLANNER(["🗺️ Planner — Generate Test Plan"])
+        EXP_EXEC(["⚙️ Executor — Write Scripts"])
+        EXP_HEALER(["🩹 Healer — Remove Flakiness"])
+        EXP_PR(["✅ PR Created"])
+
+        T_HEAD --> E3E_LBL --> E3E_IN --> E3E_ANALYST --> E3E_PROMPT --> E3E_WRITER --> E3E_HEALER --> E3E_PR
+        T_HEAD --> EXP_LBL --> EXP_PLANNER --> EXP_EXEC --> EXP_HEALER --> EXP_PR
+    end
+
+    subgraph D[" "]
+        direction TB
+        D_HEAD(["🚀 DevOps Agent"])
+        D_IN(["📂 User Provided Configuration"])
+        D_DOCKER(["🐳 Create Dockerfile"])
+        D_PIPE(["🛤️ Create Azure Pipeline YAML"])
+        D_K8S(["☸️ Create Kubernetes Deployment"])
+        D_MON(["📡 Monitor Kubernetes Pods"])
+
+        D_HEAD --> D_IN
+        D_IN --> D_DOCKER
+        D_IN --> D_PIPE
+        D_IN --> D_K8S
+        D_IN --> D_MON
+    end
+
+    subgraph B[" "]
+        direction TB
+        B_HEAD(["🧩 Agent Builder"])
+        B_NC(["🎛️ Create Custom No-Code Agents"])
+        B_MP(["🏪 Install Marketplace Agents"])
+        B_EP(["🔗 Assign Unique Endpoint per Agent"])
+        B_INT(["🔌 Integrate into Applications"])
+
+        B_HEAD --> B_NC
+        B_HEAD --> B_MP
+        B_NC --> B_EP
+        B_MP --> B_EP
+        B_EP --> B_INT
+    end
+
+    classDef top fill:#1c6fde,stroke:#58a6ff,stroke-width:2px,color:#ffffff,font-weight:bold
+    classDef theading fill:#0d3b7a,stroke:#388bfd,stroke-width:2px,color:#79c0ff,font-weight:bold
+    classDef dheading fill:#6a2a00,stroke:#f0883e,stroke-width:2px,color:#ffa657,font-weight:bold
+    classDef bheading fill:#2d1f63,stroke:#a371f7,stroke-width:2px,color:#d2a8ff,font-weight:bold
+    classDef testnode fill:#0d2a1a,stroke:#3fb950,stroke-width:1.5px,color:#7ee787
+    classDef label fill:#0f1f13,stroke:#238636,stroke-width:1px,color:#56d364,font-style:italic
+    classDef devnode fill:#271700,stroke:#e3b341,stroke-width:1.5px,color:#f2cc60
+    classDef bldnode fill:#160d32,stroke:#8957e5,stroke-width:1.5px,color:#bc8cff
+    classDef prnode fill:#033a20,stroke:#2ea043,stroke-width:2px,color:#56d364,font-weight:bold
+
+    class U,AS top
+    class T_HEAD theading
+    class D_HEAD dheading
+    class B_HEAD bheading
+    class E3E_IN,E3E_ANALYST,E3E_PROMPT,E3E_WRITER,E3E_HEALER,EXP_PLANNER,EXP_EXEC,EXP_HEALER testnode
+    class E3E_LBL,EXP_LBL label
+    class E3E_PR,EXP_PR prnode
+    class D_IN,D_DOCKER,D_PIPE,D_K8S,D_MON devnode
+    class B_NC,B_MP,B_EP,B_INT bldnode
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button id="btn-svg" onclick="downloadSVG()">⬇ Download SVG</button>
+    <button id="btn-png" onclick="downloadPNG()">⬇ Download PNG</button>
+  </div>
+
+  <script>
+    mermaid.initialize({ startOnLoad: true, theme: 'dark', securityLevel: 'loose', themeVariables: { background: '#0d1117', mainBkg: '#0d1117', nodeBorder: '#30363d', clusterBkg: '#161b22', clusterBorder: '#30363d', titleColor: '#e6edf3', edgeLabelBackground: '#0d1117', lineColor: '#6e7681', fontSize: '14px' } });
+
+    function getSVGElement() {
+      return document.querySelector('#diagram-container svg');
+    }
+
+    function downloadSVG() {
+      const svg = getSVGElement();
+      if (!svg) return alert('Diagram not ready yet.');
+      const blob = new Blob([svg.outerHTML], { type: 'image/svg+xml' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'agent-studio-architecture.svg';
+      a.click();
+    }
+
+    function downloadPNG() {
+      const svg = getSVGElement();
+      if (!svg) return alert('Diagram not ready yet.');
+      const svgData = new XMLSerializer().serializeToString(svg);
+      const canvas = document.createElement('canvas');
+      const scale = 3;
+      const rect = svg.getBoundingClientRect();
+      canvas.width = rect.width * scale;
+      canvas.height = rect.height * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(scale, scale);
+      ctx.fillStyle = '#0d1117';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      const img = new Image();
+      const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+      img.onload = () => {
+        ctx.drawImage(img, 0, 0);
+        const a = document.createElement('a');
+        a.download = 'agent-studio-architecture.png';
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+      };
+      img.src = URL.createObjectURL(svgBlob);
+    }
+  </script>
+</body>
+</html>
